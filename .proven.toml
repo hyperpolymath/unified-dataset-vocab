@@ -8,7 +8,7 @@
 schema = "proven/manifest/v1"
 
 [languages.ignore.idris2]
-reason = "Idris2 ABI sources (src/abi/*.idr); umbrella release 0.1 provisions no Idris2 toolchain"
+reason = "Idris2 ABI sources (src/abi/Abi/*.idr, package file src/abi/abi.ipkg); umbrella release 0.1 provisions no Idris2 toolchain"
 
 # ---- zig ---------------------------------------------------------------------
 # Verified locally with Zig 0.15.2: `zig build` in ffi/zig fails because

@@ -37,9 +37,11 @@ See link:ABI-FFI-README.md[ABI-FFI-README.md] for complete documentation.
 ----
 unified-dataset-vocab/
 ├── src/abi/              # Idris2 ABI definitions (formal proofs)
-│   ├── Types.idr         # Core type definitions
-│   ├── Layout.idr        # Memory layout verification
-│   └── Foreign.idr       # FFI function declarations
+│   ├── abi.ipkg          # Idris2 package file for the modules below
+│   └── Abi/
+│       ├── Types.idr     # Core type definitions
+│       ├── Layout.idr    # Memory layout verification
+│       └── Foreign.idr   # FFI function declarations
 ├── ffi/zig/              # Zig FFI implementation
 │   ├── build.zig         # Build configuration
 │   ├── src/main.zig      # C-compatible implementation

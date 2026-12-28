@@ -1,0 +1,18 @@
+-- SPDX-License-Identifier: MPL-2.0
+-- Idris2 package for the ABI modules in Abi/: Abi.Types, Abi.Layout and
+-- Abi.Foreign. They follow the corrected modules of rsr-template-repo
+-- (src/interface/Abi).
+--
+-- Typecheck from this directory:  idris2 --typecheck abi.ipkg
+
+package abi
+
+brief = "ABI seam: result codes, an opaque handle and an example struct layout"
+
+sourcedir = "."
+
+depends = base
+
+modules = Abi.Types
+        , Abi.Layout
+        , Abi.Foreign
