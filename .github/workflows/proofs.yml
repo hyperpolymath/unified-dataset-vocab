@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: MPL-2.0
+name: Proofs
+
+# Runs scripts/check-proofs.sh idris2 over the modules that
+# verification/proofs/idris2/MANIFEST names. Copied from hyperpolymath/rsr-template-repo
+# (.github/workflows/proofs.yml), Idris2 job only.
+#
+# The script is fail-closed: a missing toolchain is a FAIL, never a skip; it also
+# requires no `Error:` line and the REPL's `:m` to answer `No holes`. Before the
+# repo's proofs, the job plants true and false lemmas (check_proofs_test.sh --real)
+# and fails unless the gate refuses every false one with the same toolchain.
+#
+# This file carries NO `uses:` (it checks out with git and drives the runner's
+# Docker directly), so it has no action to pin. Do not add a `uses:` to this file.
+#
+# No `paths:` filter, on purpose: a filtered workflow never reports on pull
+# requests that miss the filter, which deadlocks any ruleset requiring it.
+
+on:
+  merge_group:
+    types: [checks_requested]
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: proofs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  idris2:
+    name: Idris2 proofs compile, no holes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out without actions/checkout
+        env:
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${TOKEN}" | base64 -w0)"
+          git init -q .
+          git remote add origin "https://github.com/${REPO}.git"
+          git -c http.extraheader="${AUTH}" fetch -q --depth 1 origin "${SHA}"
+          git checkout -q FETCH_HEAD
+          echo "checked out ${SHA}"
+
+      - name: Check Idris2 proofs
+        env:
+          IDRIS2_PACK_IMAGE: ghcr.io/stefan-hoeck/idris2-pack@sha256:f0758996a931fb35d9ecb1de273c4d59dabe2a09b433afc7e357f65a08b7e1ff
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$PWD:/w" -w /w "$IDRIS2_PACK_IMAGE" \
+            bash tests/workflows/check_proofs_test.sh --real idris2
+          # check-proofs.sh prints `idris2 --version` first, so the version the job
+          # actually ran is on record in the log and the job summary.
+          docker run --rm -v "$PWD:/w" -w /w "$IDRIS2_PACK_IMAGE" \
+            bash scripts/check-proofs.sh idris2 2>&1 | tee "$RUNNER_TEMP/proofs.log"
+          {
+            echo '### Idris2 proof check'
+            echo '```'
+            sed -n '1,3p' "$RUNNER_TEMP/proofs.log"
+            tail -n 1 "$RUNNER_TEMP/proofs.log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
