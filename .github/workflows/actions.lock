@@ -40,7 +40,7 @@ workflows:
     '.github/workflows/scorecard.yml':
         - 'metadatastician/standards@de59a42e2b9ab1ea69209663a09117c4f51dfb70'
     '.github/workflows/secret-scanner.yml':
-        - 'hyperpolymath/cicd-suite@4404c3c0474e17753fe7689f3485c02890aac113'
+        - 'hyperpolymath/proven-cicd-and-workflows@ccc291461f2a0eecc96112c186a6bcab8720341e'
 dependencies:
     'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9':
         ref: 'v6.1.0'
@@ -119,13 +119,6 @@ dependencies:
         commit: 'sha1-9f3ac506801e8cf9661c4418b85eac599d33e426'
         owner_id: 75048950
         repo_id: 623796603
-    'hyperpolymath/cicd-suite@4404c3c0474e17753fe7689f3485c02890aac113':
-        ref: '4404c3c0474e17753fe7689f3485c02890aac113'
-        commit: 'sha1-4404c3c0474e17753fe7689f3485c02890aac113'
-        owner_id: 6759885
-        repo_id: 1326697643
-        uses:
-            - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
     'hyperpolymath/proven-cicd-and-workflows@9009d1dbc49301d098aa3c921f685de4d2ee8e85':
         ref: '9009d1dbc49301d098aa3c921f685de4d2ee8e85'
         commit: 'sha1-9009d1dbc49301d098aa3c921f685de4d2ee8e85'
@@ -137,6 +130,13 @@ dependencies:
             - 'erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124'
             - 'goto-bus-stop/setup-zig@abea47f85e598557f500fa1fd2ab7464fcb39406'
             - 'taiki-e/install-action@ab49d3c64680143e184118bed66a46419fc15519'
+    'hyperpolymath/proven-cicd-and-workflows@ccc291461f2a0eecc96112c186a6bcab8720341e':
+        ref: 'ccc291461f2a0eecc96112c186a6bcab8720341e'
+        commit: 'sha1-ccc291461f2a0eecc96112c186a6bcab8720341e'
+        owner_id: 6759885
+        repo_id: 1326697643
+        uses:
+            - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
     'hyperpolymath/smtp-notify-action@e384daf6167a7a7567642d6a62060106244d2413':
         ref: 'v0.5.1'
         commit: 'sha1-e384daf6167a7a7567642d6a62060106244d2413'
