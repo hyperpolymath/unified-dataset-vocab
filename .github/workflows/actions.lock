@@ -25,18 +25,22 @@ workflows:
         - 'metadatastician/standards@de59a42e2b9ab1ea69209663a09117c4f51dfb70'
     '.github/workflows/instant-sync.yml':
         - 'peter-evans/repository-dispatch@28959ce8df70de7be546dd1250a005dd32156697'
+    '.github/workflows/label-triage.yml': []
+    '.github/workflows/labels.yml': []
     '.github/workflows/mirror.yml':
         - 'metadatastician/standards@de59a42e2b9ab1ea69209663a09117c4f51dfb70'
     '.github/workflows/pages.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346'
         - 'actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf'
-    '.github/workflows/proven.yml': []
+    '.github/workflows/proven.yml':
+        - 'hyperpolymath/proven-cicd-and-workflows@9009d1dbc49301d098aa3c921f685de4d2ee8e85'
     '.github/workflows/push-email-notify.yml':
         - 'hyperpolymath/smtp-notify-action@e384daf6167a7a7567642d6a62060106244d2413'
     '.github/workflows/scorecard.yml':
         - 'metadatastician/standards@de59a42e2b9ab1ea69209663a09117c4f51dfb70'
-    '.github/workflows/secret-scanner.yml': []
+    '.github/workflows/secret-scanner.yml':
+        - 'hyperpolymath/cicd-suite@4404c3c0474e17753fe7689f3485c02890aac113'
 dependencies:
     'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9':
         ref: 'v6.1.0'
@@ -105,11 +109,34 @@ dependencies:
         commit: 'sha1-b96794f015dfd88f77b49b1c93e0fa7110f94c63'
         owner_id: 9919
         repo_id: 259445878
+    'goto-bus-stop/setup-zig@abea47f85e598557f500fa1fd2ab7464fcb39406':
+        ref: 'v2.2.1'
+        commit: 'sha1-abea47f85e598557f500fa1fd2ab7464fcb39406'
+        owner_id: 1006268
+        repo_id: 212984112
     'haskell-actions/setup@9f3ac506801e8cf9661c4418b85eac599d33e426':
         ref: 'v2.13.1'
         commit: 'sha1-9f3ac506801e8cf9661c4418b85eac599d33e426'
         owner_id: 75048950
         repo_id: 623796603
+    'hyperpolymath/cicd-suite@4404c3c0474e17753fe7689f3485c02890aac113':
+        ref: '4404c3c0474e17753fe7689f3485c02890aac113'
+        commit: 'sha1-4404c3c0474e17753fe7689f3485c02890aac113'
+        owner_id: 6759885
+        repo_id: 1326697643
+        uses:
+            - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
+    'hyperpolymath/proven-cicd-and-workflows@9009d1dbc49301d098aa3c921f685de4d2ee8e85':
+        ref: '9009d1dbc49301d098aa3c921f685de4d2ee8e85'
+        commit: 'sha1-9009d1dbc49301d098aa3c921f685de4d2ee8e85'
+        owner_id: 6759885
+        repo_id: 1326697643
+        uses:
+            - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
+            - 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
+            - 'erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124'
+            - 'goto-bus-stop/setup-zig@abea47f85e598557f500fa1fd2ab7464fcb39406'
+            - 'taiki-e/install-action@ab49d3c64680143e184118bed66a46419fc15519'
     'hyperpolymath/smtp-notify-action@e384daf6167a7a7567642d6a62060106244d2413':
         ref: 'v0.5.1'
         commit: 'sha1-e384daf6167a7a7567642d6a62060106244d2413'
@@ -151,3 +178,8 @@ dependencies:
         commit: 'sha1-1d88384fd173af6ecb012dfd0264a306b711241a'
         owner_id: 88700172
         repo_id: 422287306
+    'taiki-e/install-action@ab49d3c64680143e184118bed66a46419fc15519':
+        ref: 'v2.90.5'
+        commit: 'sha1-ab49d3c64680143e184118bed66a46419fc15519'
+        owner_id: 43724913
+        repo_id: 442947557
