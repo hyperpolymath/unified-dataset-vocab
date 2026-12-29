@@ -28,4 +28,4 @@ permissions:
 
 jobs:
   proven:
-    uses: hyperpolymath/proven-cicd-and-workflows/.github/workflows/proven.yml@__PROVEN_SHA__ # __PROVEN_TAG__
+    uses: hyperpolymath/proven-cicd-and-workflows/.github/workflows/proven.yml@9009d1dbc49301d098aa3c921f685de4d2ee8e85 # v0.1.2 (tag pending)
