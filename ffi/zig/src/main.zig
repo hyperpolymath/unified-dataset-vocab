@@ -37,12 +37,13 @@ pub const Result = enum(c_int) {
     null_pointer = 4,
 };
 
-/// Library handle (opaque to prevent direct access)
-pub const Handle = opaque {
-    // Internal state hidden from C
+/// Library handle. Internal layout only: C consumers see the opaque
+/// `unified_dataset_vocab_handle` declared in the installed header and
+/// must never dereference it. (A Zig `opaque` type cannot carry fields,
+/// so this is a plain struct behind an opaque C declaration.)
+pub const Handle = struct {
     allocator: std.mem.Allocator,
     initialized: bool,
-    // Add your fields here
 };
 
 //==============================================================================
