@@ -29,7 +29,7 @@ All repos with foreign function interfaces follow this standard:
 * **FFI (Foreign Function Interface)** -- Zig (`ffi/zig/src/*.zig`)
 * **Generated C Headers** -- Auto-generated from Idris2 ABI (`generated/abi/*.h`)
 
-See link:ABI-FFI-README.md[ABI-FFI-README.md] for complete documentation.
+See link:ABI-FFI-README.adoc[ABI-FFI-README.adoc] for complete documentation.
 
 == Directory Structure
 
@@ -55,7 +55,7 @@ unified-dataset-vocab/
 
 == Architecture
 
-See link:TOPOLOGY.md[TOPOLOGY.md] for a visual architecture map and completion dashboard.
+See link:TOPOLOGY.adoc[TOPOLOGY.adoc] for a visual architecture map and completion dashboard.
 
 == License
 
