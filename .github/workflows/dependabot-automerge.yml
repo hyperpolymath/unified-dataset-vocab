@@ -20,7 +20,7 @@
 # layer: GitHub enforces branch protection + required checks natively,
 # and the PR author is already `dependabot[bot]`. Rhodibot doesn't need
 # to know anything about ecosystems — GitHub handles the merge mechanics
-# once we approve.
+# once required human review and checks pass.
 #
 # Threat model:
 #   - A compromised upstream package with a bogus security advisory
@@ -44,7 +44,7 @@ on:
 permissions:
   actions: read
   contents: write        # needed to enable auto-merge
-  pull-requests: write   # needed to approve
+  pull-requests: write   # needed to enable auto-merge; no approval is submitted
   # NB: keep narrow — do NOT add secrets: read or id-token: write here.
 
 jobs:
@@ -67,7 +67,7 @@ jobs:
       #   alert-state      → AUTO_DISMISSED | DISMISSED | FIXED | OPEN
       #   ghsa-id          → GHSA-... if this is a security PR
       # --- Policy -------------------------------------------------------------
-      # AUTO-APPROVE + AUTO-MERGE when:
+      # ENABLE AUTO-MERGE (human review still required) when:
       #   1. This is a SECURITY update (ghsa-id present), AND
       #   2. Update is patch or minor, AND
       #   3. Severity ≤ moderate (Dependabot doesn't expose severity
@@ -109,15 +109,9 @@ jobs:
           echo "update_type=$UPDATE_TYPE" >> "$GITHUB_OUTPUT"
           echo "ghsa=$GHSA_ID" >> "$GITHUB_OUTPUT"
 
-      - name: Approve PR (if policy allows)
-        if: steps.policy.outputs.action == 'automerge'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-        run: |
-          gh pr review --approve "$PR_URL" \
-            --body "Auto-approving Dependabot security update (${{ steps.policy.outputs.ghsa }}, ${{ steps.policy.outputs.update_type }}). Policy: low/moderate security patches/minors only."
-
+      # This workflow does not approve the PR: GitHub Actions approval may be
+      # disabled by repository policy, and auto-merge must wait for any
+      # required human review. Enabling auto-merge is not a bypass.
       - name: Enable auto-merge (if policy allows)
         if: steps.policy.outputs.action == 'automerge'
         env:
@@ -139,6 +133,7 @@ jobs:
             echo "| Field | Value |"
             echo "|-------|-------|"
             echo "| Policy action | \`$ACTION\` |"
+            echo "| Human review | required where rules demand it; this workflow does not approve |"
             echo "| Security update | \`$IS_SECURITY\` |"
             echo "| Update type | \`$UPDATE_TYPE\` |"
             echo "| GHSA ID | \`${GHSA:-n/a}\` |"
